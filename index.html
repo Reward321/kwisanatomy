@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizAnatomy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <div class="logo">QA</div>
+        <span>QuizAnatomy</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        ☰
+    </button>
+
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#regions">Regions</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="eyebrow">ANATOMY LEARNING PLATFORM</span>
+
+        <h1 id="heroTitle">Understand the human body.</h1>
+
+        <p>
+            Practice anatomy through interactive quizzes.
+            Learn, revise and test your knowledge.
+        </p>
+
+        <a href="#regions" class="primary-btn">
+            Explore regions →
+        </a>
+    </section>
+
+    <section class="regions-section" id="regions">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+                <h2>Choose a region</h2>
+            </div>
+        </div>
+
+        <div class="region-grid">
+
+            <a href="upper-limb.html" class="region-card">
+                <div class="region-icon">01</div>
+                <div>
+                    <h3>Upper Limb</h3>
+                    <p>Shoulder, arm, forearm and hand</p>
+                </div>
+                <span class="card-arrow">↗</span>
+            </a>
+
+            <div class="region-card disabled">
+                <div class="region-icon">02</div>
+                <div>
+                    <h3>Lower Limb</h3>
+                    <p>Coming soon</p>
+                </div>
+                <span class="coming-soon">SOON</span>
+            </div>
+
+            <div class="region-card disabled">
+                <div class="region-icon">03</div>
+                <div>
+                    <h3>Thorax</h3>
+                    <p>Coming soon</p>
+                </div>
+                <span class="coming-soon">SOON</span>
+            </div>
+
+            <div class="region-card disabled">
+                <div class="region-icon">04</div>
+                <div>
+                    <h3>Head & Neck</h3>
+                    <p>Coming soon</p>
+                </div>
+                <span class="coming-soon">SOON</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <span class="eyebrow">ABOUT QUIZANATOMY</span>
+        <h2>Learn anatomy one question at a time.</h2>
+        <p>A simple practice platform for anatomy students.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>QuizAnatomy · Built for learning</p>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+const headings = [
+    "Understand the human body.",
+    "Explore the science of anatomy.",
+    "Build your anatomical knowledge.",
+    "Learn. Practice. Remember."
+];
+
+document.getElementById("heroTitle").textContent =
+    headings[Math.floor(Math.random() * headings.length)];
+</script>
+
+</body>
+</html>
